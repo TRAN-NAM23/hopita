@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f4f7fb;
+  color: #111827;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar layout */
+.with-sidebar {
+  display: flex;
+  flex-direction: row;
+}
+
+.sidebar {
+  width: 260px;
+  background: #eef6fa;
+  border-right: 1px solid #e6eef6;
+  min-height: 100vh;
+  padding: 1.25rem 0.75rem;
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 0 0.75rem 0.75rem 0.75rem;
+}
+
+.convo-list {
+  list-style: none;
+  padding: 0.25rem 0.75rem;
+  margin: 0;
+}
+
+.convo-item {
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.convo-item:hover {
+  background: rgba(37,99,235,0.08);
+}
+
+.convo-title {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.convo-meta {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.convo-item.active {
+  background: #e6f0ff;
+  border-left: 3px solid #1d4ed8;
+}
+
+.sidebar .new-convo-button {
+  font-size: 0.95rem;
+}
+
+.logo-circle {
+  font-size: 16px;
+}
+
+.avatar {
+  font-weight: 700;
+  color: #334155;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.app-tagline {
+  margin: 0.35rem 0 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.page-nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.75rem 1rem;
+  margin-left: 0.75rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.page-nav button.active,
+.page-nav button:hover {
+  background: #1d4ed8;
+  color: white;
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-section {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.chat-card,
+.upload-card {
+  margin-top: 1.25rem;
+}
+
+.chat-history {
+  display: grid;
+  gap: 1rem;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.chat-message {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
+.chat-message.assistant {
+  background: #eef2ff;
+}
+
+.chat-message.user {
+  background: #ffffff;
+  border-color: #d1d5db;
+}
+
+.chat-input-panel {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chat-input-panel textarea {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid #d1d5db;
+  padding: 1rem;
+  resize: vertical;
+  font-size: 1rem;
+  min-height: 120px;
+}
+
+.chat-input-panel button {
+  width: fit-content;
+  padding: 0.9rem 1.3rem;
+  border: none;
+  border-radius: 0.9rem;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+.upload-card {
+  border: 1px dashed #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 0.9rem;
+  border: 1px solid #d1d5db;
+  color: #334155;
+  margin-bottom: 1rem;
+}
+
+.file-label input {
+  display: none;
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.file-name {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.upload-actions button {
+  padding: 0.85rem 1.25rem;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 0.9rem;
+}
+
+.form-error,
+.status-message {
+  margin-top: 1rem;
+  color: #b91c1c;
+}
+
+.status-message {
+  color: #064e3b;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: #eef2ff;
+}
+
+.auth-card {
+  width: min(480px, 100%);
+  padding: 2rem;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+.auth-card h2 {
+  margin-top: 0;
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.auth-card input,
+.auth-card select {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.95rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+}
+
+.auth-card button {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: none;
+  border-radius: 0.9rem;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+.auth-toggle {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.auth-toggle button {
+  flex: 1;
+  border: 1px solid transparent;
+  background: #f8fafc;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+}
+
+.auth-toggle button.active,
+.auth-toggle button:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.app-header .page-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.auth-summary {
+  margin: 0.5rem 0 0;
+  color: #475569;
+}
+
+.page-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logout-button {
+  border: none;
+  background: #ef4444;
+  color: white;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.9rem;
+}

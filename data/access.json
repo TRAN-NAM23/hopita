@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "generated_by": "assistant",
+    "date": "2026-04-28",
+    "description": "Định nghĩa các role đặc quyền và quyền (permissions) cho từng phòng ban. Sử dụng để map quyền truy cập trong hệ thống."
+  },
+  "departments": {
+    "ceo": {
+      "display_name": "Giám Đốc (CEO)",
+      "roles": [
+        {
+          "id": "ceo",
+          "title": "CEO",
+          "description": "Quyền cao nhất: quyết định chiến lược, phê duyệt chính sách và hợp đồng lớn.",
+          "permissions": [
+            "view_all_documents",
+            "view_financials",
+            "approve_policies",
+            "approve_contracts",
+            "view_audit_logs",
+            "override_skill_prompts",
+            "assign_high_level_roles"
+          ]
+        }
+      ]
+    },
+    "hr": {
+      "display_name": "Nhân sự (HR)",
+      "roles": [
+        {
+          "id": "hr_manager",
+          "title": "HR Manager",
+          "description": "Quản lý chính sách nhân sự, phê duyệt tuyển dụng và quyết định liên quan nhân sự.",
+          "permissions": [
+            "manage_users",
+            "view_sensitive_personal_data",
+            "approve_hr_policies",
+            "view_audit_logs",
+            "onboard_offboard_users"
+          ]
+        },
+        {
+          "id": "hr_specialist",
+          "title": "HR Specialist",
+          "description": "Thực hiện quy trình tuyển dụng, onboarding, hỗ trợ chính sách.",
+          "permissions": [
+            "read_documents",
+            "write_documents",
+            "ingest_documents",
+            "suggest_onboarding_plans",
+            "view_employee_profiles"
+          ]
+        }
+      ]
+    },
+    "sales": {
+      "display_name": "Kinh Doanh (Sales)",
+      "roles": [
+        {
+          "id": "sales_manager",
+          "title": "Sales Manager",
+          "description": "Quản lý pipeline, phê duyệt chiến lược bán hàng và mức discount trong phạm vi cho phép.",
+          "permissions": [
+            "view_pipeline",
+            "approve_discounts",
+            "view_customer_data",
+            "create_campaigns",
+            "view_audit_logs"
+          ]
+        },
+        {
+          "id": "sales_rep",
+          "title": "Sales Representative",
+          "description": "Thực hiện tiếp cận khách hàng, tạo lead, soạn pitch và theo dõi deals.",
+          "permissions": [
+            "read_documents",
+            "write_documents",
+            "upload_leads",
+            "prepare_pitch",
+            "analyze_objections"
+          ]
+        }
+      ]
+    },
+    "dev": {
+      "display_name": "Kỹ Thuật (DEV)",
+      "roles": [
+        {
+          "id": "dev_lead",
+          "title": "Dev Lead / Tech Lead",
+          "description": "Quản lý release, phê duyệt merge, triển khai và thay đổi hạ tầng quan trọng.",
+          "permissions": [
+            "merge_pr",
+            "deploy_code",
+            "run_migrations",
+            "manage_infrastructure",
+            "view_audit_logs"
+          ]
+        },
+        {
+          "id": "developer",
+          "title": "Developer",
+          "description": "Phát triển, sửa lỗi, review code, và cập nhật tài liệu kỹ thuật.",
+          "permissions": [
+            "read_documents",
+            "write_documents",
+            "push_code",
+            "review_code",
+            "ingest_documents"
+          ]
+        }
+      ]
+    }
+  }
+}

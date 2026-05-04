@@ -1,0 +1,9 @@
+{
+  "total_chunks": 16,
+  "documents": [
+    {
+      "source": "/Users/tranphuongnam/AIAssistant/data/sales/sale.docx",
+      "chunks": 16
+    }
+  ]
+}
